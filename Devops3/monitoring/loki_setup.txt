@@ -1,0 +1,13 @@
+Grafana Loki - Quick local setup (Docker)
+
+1) Start Loki (single-binary docker image) and Promtail
+   docker run -d --name loki -p 3100:3100 grafana/loki:2.8.2
+   docker run -d --name grafana -p 3000:3000 grafana/grafana:9.4.0
+
+2) View logs using the Loki HTTP API
+   curl -G --data-urlencode 'query={job="hello"}' http://localhost:3100/loki/api/v1/query
+
+3) Forward container logs to Loki with promtail/log forwarders.
+
+Notes:
+- In Nomad production, you would run a promtail/log forwarder as a system job or sidecar to collect logs and forward them to Loki.
